@@ -1,0 +1,10 @@
+CREATE TABLE delivery_partners (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT NOT NULL UNIQUE REFERENCES users(id),
+    vehicle_type VARCHAR(50),
+    vehicle_number VARCHAR(50),
+    availability_status VARCHAR(30) DEFAULT 'OFFLINE',
+    verification_status VARCHAR(30) DEFAULT 'PENDING',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

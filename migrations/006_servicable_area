@@ -1,0 +1,8 @@
+CREATE TABLE serviceable_areas (
+    id BIGSERIAL PRIMARY KEY,
+    pincode VARCHAR(10) UNIQUE NOT NULL,
+    city VARCHAR(100),
+    state VARCHAR(100),
+    is_serviceable BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

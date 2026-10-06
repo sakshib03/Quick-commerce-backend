@@ -1,0 +1,12 @@
+CREATE TABLE inventory_history (
+    id BIGSERIAL PRIMARY KEY,
+    inventory_id BIGINT NOT NULL REFERENCES inventory(id),
+    change_type VARCHAR(50) NOT NULL,
+    quantity_change INTEGER NOT NULL,
+    quantity_after INTEGER NOT NULL,
+    reference_type VARCHAR(50),
+    reference_id BIGINT,
+    note TEXT,
+    created_by BIGINT REFERENCES users(id),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

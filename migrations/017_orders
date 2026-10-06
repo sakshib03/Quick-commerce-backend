@@ -1,0 +1,20 @@
+CREATE TABLE orders (
+    id BIGSERIAL PRIMARY KEY,
+    order_number VARCHAR(50) UNIQUE NOT NULL,
+    user_id BIGINT NOT NULL REFERENCES users(id),
+    store_id BIGINT NOT NULL REFERENCES stores(id),
+    address_id BIGINT REFERENCES addresses(id),
+    address_snapshot JSONB NOT NULL,
+
+    subtotal DECIMAL(12,2) NOT NULL,
+    offer_discount DECIMAL(12,2) DEFAULT 0,
+    coupon_discount DECIMAL(12,2) DEFAULT 0,
+    delivery_fee DECIMAL(12,2) DEFAULT 0,
+    tax DECIMAL(12,2) DEFAULT 0,
+    total_amount DECIMAL(12,2) NOT NULL,
+
+    status VARCHAR(50) NOT NULL,
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

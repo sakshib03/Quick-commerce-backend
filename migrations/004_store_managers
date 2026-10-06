@@ -1,0 +1,8 @@
+table that records which user manages which store.
+
+CREATE TABLE store_managers (
+    id BIGSERIAL PRIMARY KEY,
+    user_id BIGINT NOT NULL REFERENCES users(id),
+    store_id BIGINT NOT NULL REFERENCES stores(id),
+    assigned_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

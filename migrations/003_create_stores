@@ -1,0 +1,11 @@
+CREATE TABLE stores (
+    id BIGSERIAL PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    address TEXT,
+    store_type VARCHAR(50),
+    latitude DECIMAL(10, 7),
+    longitude DECIMAL(10, 7),
+    status VARCHAR(30) DEFAULT 'ACTIVE',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

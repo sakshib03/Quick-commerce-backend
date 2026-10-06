@@ -1,0 +1,8 @@
+CREATE TABLE delivery_status_history (
+    id BIGSERIAL PRIMARY KEY,
+    delivery_id BIGINT NOT NULL REFERENCES deliveries(id),
+    status VARCHAR(50) NOT NULL,
+    changed_by BIGINT REFERENCES users(id),
+    note TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

@@ -1,0 +1,11 @@
+CREATE TABLE payments (
+    id BIGSERIAL PRIMARY KEY,
+    order_id BIGINT NOT NULL REFERENCES orders(id),
+    gateway VARCHAR(100),
+    gateway_transaction_id VARCHAR(255),
+    payment_method VARCHAR(50),
+    amount DECIMAL(12,2) NOT NULL,
+    status VARCHAR(50) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

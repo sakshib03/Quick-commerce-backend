@@ -1,0 +1,12 @@
+CREATE TABLE banners (
+    id BIGSERIAL PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    image_url TEXT NOT NULL,
+    redirect_type VARCHAR(50),
+    redirect_id BIGINT,
+    start_at TIMESTAMP,
+    end_at TIMESTAMP,
+    status VARCHAR(30) DEFAULT 'ACTIVE',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

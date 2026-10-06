@@ -1,0 +1,12 @@
+CREATE TABLE deliveries (
+    id BIGSERIAL PRIMARY KEY,
+    order_id BIGINT NOT NULL UNIQUE REFERENCES orders(id),
+    delivery_partner_id BIGINT REFERENCES delivery_partners(id),
+    status VARCHAR(50) NOT NULL,
+    pickup_at TIMESTAMP,
+    picked_up_at TIMESTAMP,
+    delivered_at TIMESTAMP,
+    delivery_note TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

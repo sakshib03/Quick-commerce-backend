@@ -1,0 +1,10 @@
+CREATE TABLE refunds (
+    id BIGSERIAL PRIMARY KEY,
+    payment_id BIGINT NOT NULL REFERENCES payments(id),
+    amount DECIMAL(12,2) NOT NULL,
+    reason TEXT,
+    status VARCHAR(50) NOT NULL,
+    gateway_refund_id VARCHAR(255),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
