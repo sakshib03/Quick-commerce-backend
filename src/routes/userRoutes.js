@@ -16,7 +16,6 @@ router.get(
 router.get(
   "/:id",
   authMiddleware,
-  authorizeRoles(1),
   userController.getUserById
 );
 

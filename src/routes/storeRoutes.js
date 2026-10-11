@@ -8,7 +8,7 @@ const router = express.Router();
 router.post(
   "/",
   authMiddleware,
-  authorizeRoles(3),
+  authorizeRoles(2, 3),
   storeController.createStore
 );
 
@@ -27,12 +27,14 @@ router.get(
 router.put(
   "/:id",
   authMiddleware,
+  authorizeRoles(2, 3),
   storeController.updateStore
 );
 
 router.patch(
   "/:id/deactivate",
   authMiddleware,
+  authorizeRoles(2, 3),
   storeController.deactivateStore
 );
 

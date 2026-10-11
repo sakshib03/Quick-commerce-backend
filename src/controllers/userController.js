@@ -2,7 +2,19 @@ const userService = require("../services/userService");
 
 const getUserById = async (req, res) => {
   try {
-    const user = await userService.getUserById(req.params.id);
+    const loggedInUserId = Number(req.user.userId);
+    const loggedInUserRole = Number(req.user.roleId);
+    const targetUserId = Number(req.params.id);
+
+    // Allow Admin (Role 2) OR self-ownership
+    if (loggedInUserRole !== 2 && loggedInUserId !== targetUserId) {
+      return res.status(403).json({
+        success: false,
+        message: "Access denied: You can only view your own profile",
+      });
+    }
+
+    const user = await userService.getUserById(targetUserId);
 
     if (!user) {
       return res.status(404).json({

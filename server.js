@@ -22,12 +22,16 @@ const couponRoutes = require("./src/routes/couponRoutes");
 const reviewRoutes = require("./src/routes/reviewRoutes");
 const bannerRoutes = require("./src/routes/bannerRoutes");
 const notificationRoutes = require("./src/routes/notificationRoutes");
+const path = require("path");
+const cors = require("cors");
 const auditLogRoutes = require("./src/routes/auditLogRoutes");
 
-const app=express();
-const PORT=process.env.PORT || 5000;
+const app = express();
+const PORT = process.env.PORT || 5000;
 
+app.use(cors());
 app.use(express.json());
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.use("/api/auth",authRoues);
 app.use("/api/users",userRoutes);

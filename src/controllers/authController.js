@@ -89,7 +89,7 @@ const register = async (req, res) => {
       req.body.status &&
       !allowedStatuses.includes(req.body.status.toUpperCase())
     ) {
-      return res(400).json({
+      return res.status(400).json({
         success: false,
         message: "Invalid status",
       });

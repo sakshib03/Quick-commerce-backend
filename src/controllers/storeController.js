@@ -55,7 +55,9 @@ const createStore = async (req, res) => {
       });
     }
 
-    const existingStore = await storeService.getStoreByOwnerId(req.user.userId);
+    const ownerId = Number(req.user.roleId) === 2 && req.body.owner_id ? req.body.owner_id : req.user.userId;
+
+    const existingStore = await storeService.getStoreByOwnerId(ownerId);
 
     if (existingStore) {
       return res.status(409).json({
@@ -76,7 +78,7 @@ const createStore = async (req, res) => {
       pincode,
       store_type,
       status,
-      owner_id: req.user.userId,
+      owner_id: ownerId,
     });
 
     res.status(201).json({
@@ -226,7 +228,7 @@ const updateStore = async (req, res) => {
       });
     }
 
-    if (Number(existingStore.owner_id) !== Number(req.user.userId)) {
+    if (Number(req.user.roleId) !== 2 && Number(existingStore.owner_id) !== Number(req.user.userId)) {
       return res.status(403).json({
         success: false,
         message: "You are not the owner of this store",
@@ -282,7 +284,7 @@ const deactivateStore = async (req, res) => {
       });
     }
 
-    if (Number(existingStore.owner_id) !== Number(req.user.userId)) {
+    if (Number(req.user.roleId) !== 2 && Number(existingStore.owner_id) !== Number(req.user.userId)) {
       return res.status(403).json({
         success: false,
         message: "You are not the owner of this store",
