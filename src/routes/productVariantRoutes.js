@@ -7,13 +7,11 @@ const router = express.Router();
 
 router.get(
   "/",
-  authMiddleware,
   productVariantController.getAllProductVariants
 );
 
 router.get(
   "/:id",
-  authMiddleware,
   productVariantController.getProductVariantById
 );
 

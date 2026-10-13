@@ -7,13 +7,11 @@ const router = express.Router();
 
 router.get(
   "/",
-  authMiddleware,
   categoryController.getAllCategories
 );
 
 router.get(
   "/:id",
-  authMiddleware,
   categoryController.getCategoryById
 );
 

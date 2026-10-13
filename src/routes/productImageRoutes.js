@@ -8,13 +8,11 @@ const router = express.Router();
 
 router.get(
   "/",
-  authMiddleware,
   productImageController.getAllProductImages
 );
 
 router.get(
   "/:id",
-  authMiddleware,
   productImageController.getProductImageById
 );
 

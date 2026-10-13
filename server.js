@@ -1,6 +1,6 @@
 const express=require("express");
 const pool=require("./src/config/db");
-const authRoues=require("./src/routes/authRoutes");
+const authRoutes=require("./src/routes/authRoutes");
 const userRoutes=require("./src/routes/userRoutes");
 const addressRoutes=require("./src/routes/addressRoutes");
 const serviceabilityRoutes = require("./src/routes/serviceabilityRoutes");
@@ -33,7 +33,7 @@ app.use(cors());
 app.use(express.json());
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
-app.use("/api/auth",authRoues);
+app.use("/api/auth",authRoutes);
 app.use("/api/users",userRoutes);
 app.use("/api/addresses",addressRoutes);
 app.use("/api/serviceability", serviceabilityRoutes);

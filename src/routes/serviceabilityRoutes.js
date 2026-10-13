@@ -6,7 +6,6 @@ const router = express.Router();
 
 router.get(
   "/:pincode",
-  authMiddleware,
   serviceabilityController.checkServiceability
 );
 

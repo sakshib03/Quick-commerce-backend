@@ -13,17 +13,15 @@ router.post(
   offerController.createOffer
 );
 
-// Get all offers (Authenticated users)
+// Get all offers (Public)
 router.get(
   "/",
-  authMiddleware,
   offerController.getAllOffers
 );
 
-// Get offer by ID
+// Get offer by ID (Public)
 router.get(
   "/:id",
-  authMiddleware,
   offerController.getOfferById
 );
 

@@ -14,13 +14,11 @@ router.post(
 
 router.get(
   "/",
-  authMiddleware,
   storeController.getAllStores
 );
 
 router.get(
   "/:id",
-  authMiddleware,
   storeController.getStoreById
 );
 

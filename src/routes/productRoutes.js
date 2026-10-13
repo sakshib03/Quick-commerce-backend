@@ -7,13 +7,11 @@ const router = express.Router();
 
 router.get(
   "/",
-  authMiddleware,
   productController.getAllProducts
 );
 
 router.get(
   "/:id",
-  authMiddleware,
   productController.getProductById
 );
 
