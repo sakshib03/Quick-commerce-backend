@@ -76,8 +76,44 @@ const deleteProduct = async (id) => {
   return result.rows[0];
 };
 
+const getProductsByStoreId = async (storeId) => {
+  const result = await pool.query(
+    `SELECT
+       p.id as id,
+       p.name,
+       p.description,
+       p.subcategory_id,
+       p.brand_id,
+       p.status,
+       pv.id as variant_id,
+       pv.name as variant_name,
+       pv.price,
+       pv.sku,
+       i.id as inventory_id,
+       i.quantity,
+       i.reserved_quantity,
+       i.available_quantity,
+       i.store_id,
+       pi.image_url
+     FROM products p
+     JOIN product_variants pv ON pv.product_id = p.id
+     JOIN inventory i ON i.variant_id = pv.id
+     LEFT JOIN product_images pi ON pi.product_id = p.id AND pi.is_primary = true
+     WHERE i.store_id = $1
+       AND i.status = 'ACTIVE'
+       AND i.available_quantity > 0
+       AND (p.status = 'ACTIVE' OR p.status IS NULL)
+       AND (pv.status = 'ACTIVE' OR pv.status IS NULL)
+     ORDER BY p.id, pv.id`,
+    [storeId]
+  );
+
+  return result.rows;
+};
+
 module.exports = {
   getAllProducts,
+  getProductsByStoreId,
   getProductById,
   createProduct,
   updateProduct,

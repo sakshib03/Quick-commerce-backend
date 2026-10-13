@@ -22,9 +22,14 @@ const checkServiceability = async (req, res) => {
       await serviceabilityService.checkServiceability(pincode);
 
     if (!result) {
-      return res.status(404).json({
-        success: false,
-        message: "Pincode not found",
+      return res.status(200).json({
+        success: true,
+        data: {
+          pincode,
+          is_serviceable: false,
+          store: null,
+          message: "We do not deliver to this pincode yet.",
+        },
       });
     }
 

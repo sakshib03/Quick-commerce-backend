@@ -20,8 +20,13 @@ const deleteProduct = async (id) => {
   return await productModel.deleteProduct(id);
 };
 
+const getProductsByStoreId = async (storeId) => {
+  return await productModel.getProductsByStoreId(storeId);
+};
+
 module.exports = {
   getAllProducts,
+  getProductsByStoreId,
   getProductById,
   createProduct,
   updateProduct,

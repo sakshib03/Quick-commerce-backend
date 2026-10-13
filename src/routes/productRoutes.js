@@ -11,6 +11,11 @@ router.get(
 );
 
 router.get(
+  "/store/:storeId",
+  productController.getProductsByStore
+);
+
+router.get(
   "/:id",
   productController.getProductById
 );

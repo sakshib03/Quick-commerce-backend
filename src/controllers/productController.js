@@ -2,7 +2,47 @@ const productService = require("../services/productService");
 
 const getAllProducts = async (req, res) => {
   try {
-    const products = await productService.getAllProducts();
+    const { store_id } = req.query;
+
+    let products;
+    if (store_id) {
+      if (!/^\d+$/.test(String(store_id))) {
+        return res.status(400).json({
+          success: false,
+          message: "store_id must be a valid number",
+        });
+      }
+      products = await productService.getProductsByStoreId(Number(store_id));
+    } else {
+      products = await productService.getAllProducts();
+    }
+
+    res.status(200).json({
+      success: true,
+      data: products,
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
+  }
+};
+
+const getProductsByStore = async (req, res) => {
+  try {
+    const { storeId } = req.params;
+
+    if (!/^\d+$/.test(String(storeId))) {
+      return res.status(400).json({
+        success: false,
+        message: "Store ID must be a valid number",
+      });
+    }
+
+    const products = await productService.getProductsByStoreId(Number(storeId));
 
     res.status(200).json({
       success: true,
@@ -255,6 +295,7 @@ const deleteProduct = async (req, res) => {
 
 module.exports = {
   getAllProducts,
+  getProductsByStore,
   getProductById,
   createProduct,
   updateProduct,
