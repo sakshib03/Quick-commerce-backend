@@ -19,4 +19,11 @@ router.get(
   userController.getUserById
 );
 
+router.patch(
+  "/:id/status",
+  authMiddleware,
+  authorizeRoles(2),
+  userController.updateUserStatus
+);
+
 module.exports = router;

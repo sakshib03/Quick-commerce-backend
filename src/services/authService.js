@@ -41,6 +41,34 @@ const register = async (userData) => {
   return user;
 };
 
+const registerPartner = async (userData) => {
+  const email = userData.email.trim().toLowerCase();
+
+  const existingUser = await userModel.getUserByEmail(email);
+  if (existingUser) {
+    throw new Error("Email already exists");
+  }
+
+  let role = await userModel.getRoleByName("STORE_OWNER");
+  if (!role) {
+    role = await userModel.getRoleById(3);
+  }
+  if (!role) {
+    throw new Error("Invalid role_id");
+  }
+
+  const passwordHash = await bcrypt.hash(userData.password, 10);
+
+  return await userModel.createUser({
+    name: userData.name.trim(),
+    email,
+    phone: userData.phone ? String(userData.phone).trim() : null,
+    password_hash: passwordHash,
+    role_id: role.id,
+    status: "PENDING",
+  });
+};
+
 const login = async (userData) => {
   const email = userData.email.trim().toLowerCase();
 
@@ -89,5 +117,6 @@ const login = async (userData) => {
 
 module.exports = {
   register,
+  registerPartner,
   login,
 };

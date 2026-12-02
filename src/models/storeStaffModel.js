@@ -85,8 +85,60 @@ const getUserById = async (userId) => {
   return result.rows[0];
 };
 
+const createAndAssignStaff = async ({
+  name,
+  email,
+  phone,
+  password_hash,
+  role_id,
+  store_id,
+}) => {
+  const client = await pool.connect();
+  try {
+    await client.query("BEGIN");
+
+    const userResult = await client.query(
+      `INSERT INTO users
+        (name, email, phone, password_hash, role_id, store_id, status)
+       VALUES ($1, $2, $3, $4, $5, $6, 'ACTIVE')
+       RETURNING id, name, email, phone, role_id, store_id, status`,
+      [name, email, phone, password_hash, role_id, store_id],
+    );
+    const user = userResult.rows[0];
+
+    const staffResult = await client.query(
+      `INSERT INTO store_staff
+        (user_id, store_id)
+       VALUES ($1, $2)
+       RETURNING *`,
+      [user.id, store_id],
+    );
+    const staff = staffResult.rows[0];
+
+    await client.query("COMMIT");
+
+    return {
+      id: staff.id,
+      user_id: user.id,
+      store_id: staff.store_id,
+      assigned_at: staff.assigned_at,
+      unassigned_at: staff.unassigned_at,
+      name: user.name,
+      email: user.email,
+      phone: user.phone,
+      status: user.status,
+    };
+  } catch (err) {
+    await client.query("ROLLBACK");
+    throw err;
+  } finally {
+    client.release();
+  }
+};
+
 module.exports = {
   createStoreStaff,
+  createAndAssignStaff,
   getStaffByStoreId,
   unassignStoreStaff,
   getActiveStaffAssignment,

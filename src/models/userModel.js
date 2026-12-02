@@ -72,6 +72,19 @@ const getUserForLogin=async(email)=>{
   return result.rows[0];
 };
 
+const updateUserStatus = async (id, status) => {
+  const result = await pool.query(
+    `UPDATE users
+     SET status = $1,
+         updated_at = CURRENT_TIMESTAMP
+     WHERE id = $2
+     RETURNING id, name, email, phone, role_id, store_id, status`,
+    [status, id]
+  );
+
+  return result.rows[0];
+};
+
 module.exports = {
   getUserById,
   getAllUsers,
@@ -80,4 +93,5 @@ module.exports = {
   getRoleByName,
   getUserByEmail,
   getUserForLogin,
+  updateUserStatus,
 };

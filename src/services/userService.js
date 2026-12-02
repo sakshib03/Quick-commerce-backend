@@ -9,7 +9,12 @@ const getAllUsers = async () => {
   return await userModel.getAllUsers();
 };
 
+const updateUserStatus = async (id, status) => {
+  return await userModel.updateUserStatus(id, status);
+};
+
 module.exports = {
   getUserById,
   getAllUsers,
+  updateUserStatus,
 };

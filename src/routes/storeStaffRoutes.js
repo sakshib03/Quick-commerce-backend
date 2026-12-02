@@ -12,6 +12,13 @@ router.post(
   storeStaffController.assignStaff
 );
 
+router.post(
+  "/register",
+  authMiddleware,
+  authorizeRoles(3),
+  storeStaffController.registerAndAssignStaff
+);
+
 router.get(
   "/:storeId",
   authMiddleware,

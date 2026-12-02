@@ -56,7 +56,50 @@ const getAllUsers = async (req, res) => {
 };
 
 
+const updateUserStatus = async (req, res) => {
+  try {
+    const targetUserId = Number(req.params.id);
+    if (!Number.isInteger(targetUserId) || targetUserId <= 0) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid user id",
+      });
+    }
+
+    const rawStatus = req.body?.status ? String(req.body.status).trim().toUpperCase() : "";
+    const allowedStatuses = ["ACTIVE", "INACTIVE", "PENDING", "BLOCKED"];
+    if (!allowedStatuses.includes(rawStatus)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid status. Allowed: ACTIVE, INACTIVE, PENDING, BLOCKED",
+      });
+    }
+
+    const updated = await userService.updateUserStatus(targetUserId, rawStatus);
+    if (!updated) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    res.status(200).json({
+      success: true,
+      message: "User status updated",
+      data: updated,
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
+  }
+};
+
 module.exports = {
   getUserById,
   getAllUsers,
+  updateUserStatus,
 };
